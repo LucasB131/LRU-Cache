@@ -1,3 +1,5 @@
+![CI](https://github.com/LucasB131/LRU-Cache/actions/workflows/ci.yml/badge.svg)
+
 # Concurrent LRU Cache
 
 A thread-safe, sharded LRU (Least Recently Used) cache implemented in C++,
