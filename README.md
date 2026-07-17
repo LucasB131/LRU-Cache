@@ -81,23 +81,28 @@ ctest --output-on-failure
 
 ## Benchmark results
 
-_Results below are from a sample run on the author's machine --
-regenerate on your own hardware, since absolute numbers depend on core
-count. What should hold up across machines is the **relative** ordering:
-no-cache is slowest, single-mutex improves on it, and sharded improves
-further as thread count increases._
-
-```
-<paste your `./benchmark` output here after running it>
-```
+Run on Windows (MSVC), 5,000 songs, cache capacity 200, 2,000 requests/thread,
+3ms simulated database latency per miss:
 
 | Threads | No cache (ms) | Single-mutex (ms) | Sharded (ms) | Hit rate |
 |---------|---------------|--------------------|--------------|----------|
-| 1       |               |                    |              |          |
-| 2       |               |                    |              |          |
-| 4       |               |                    |              |          |
-| 8       |               |                    |              |          |
-| 16      |               |                    |              |          |
+| 1       | 32,249        | 8,697              | 8,889        | ~73%     |
+| 2       | 31,559        | 8,378              | 8,622        | ~74%     |
+| 4       | 31,622        | 8,030              | 8,472        | ~75%     |
+| 8       | 31,570        | 8,147              | 8,274        | ~75%     |
+| 16      | 31,815        | 8,226              | 8,434        | ~75%     |
+
+**Takeaways:**
+
+- Caching gives a consistent **~3.8x speedup** over no cache, matching the
+  observed ~73-75% hit rate under Zipfian-distributed (popularity-skewed)
+  traffic -- roughly three out of four requests never have to touch the
+  simulated "database" at all.
+- "No cache" time stays flat across thread counts, as expected: threads run
+  in true parallel with no shared lock, so wall-clock time reflects one
+  thread's sequential workload, not the sum of all threads' work.
+- Sharding did **not** outperform the single-mutex version at this workload.
+  The simulated
 
 ## Possible extensions
 

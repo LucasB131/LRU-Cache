@@ -69,7 +69,7 @@ int main(int argc, char** argv) {
     size_t cacheCapacity = argc > 2 ? std::stoul(argv[2]) : 200;
     int requestsPerThread = argc > 3 ? std::stoi(argv[3]) : 2000;
 
-    SongDatabase db(totalSongs, /*simulatedLatencyMs=*/20);
+    SongDatabase db(totalSongs, /*simulatedLatencyMs=*/2);
 
     std::cout << "Song database size: " << db.size() << "\n";
     std::cout << "Cache capacity:     " << cacheCapacity << "\n";

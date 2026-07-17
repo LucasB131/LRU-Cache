@@ -81,7 +81,7 @@ TEST(ThreadSafeLRUCacheTest, ConcurrentAccessDoesNotCorruptState) {
 
     std::vector<std::thread> threads;
     for (int t = 0; t < numThreads; ++t) {
-        threads.emplace_back([&cache, t]() {
+        threads.emplace_back([&cache, t, opsPerThread]() {
             for (int i = 0; i < opsPerThread; ++i) {
                 int key = (t * opsPerThread + i) % 50;
                 cache.put(key, key * 10);
@@ -115,7 +115,7 @@ TEST(ShardedLRUCacheTest, ConcurrentAccessDoesNotCorruptState) {
 
     std::vector<std::thread> threads;
     for (int t = 0; t < numThreads; ++t) {
-        threads.emplace_back([&cache, t]() {
+        threads.emplace_back([&cache, t, opsPerThread]() {
             for (int i = 0; i < opsPerThread; ++i) {
                 int key = (t * opsPerThread + i) % 100;
                 cache.put(key, key * 10);
